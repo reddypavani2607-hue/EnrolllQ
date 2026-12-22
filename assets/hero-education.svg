@@ -1,0 +1,19 @@
+<svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardGrad" x1="30" y1="20" x2="250" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+  <circle cx="140" cy="100" r="82" fill="url(#cardGrad)" />
+  <rect x="52" y="54" width="176" height="106" rx="16" fill="#10152B" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1.6" />
+  <rect x="68" y="74" width="44" height="44" rx="10" fill="#8B5CF6" fill-opacity="0.25" stroke="#22D3EE" stroke-width="1.4" />
+  <path d="M90 84L76 91L90 98L104 91L90 84Z" fill="#22D3EE" />
+  <path d="M81 94V102C81 104 85 106 90 106C95 106 99 104 99 102V94" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="124" y="78" width="84" height="10" rx="5" fill="#CBD5E1" fill-opacity="0.85" />
+  <rect x="124" y="96" width="62" height="8" rx="4" fill="#94A3B8" fill-opacity="0.55" />
+  <rect x="68" y="130" width="52" height="14" rx="7" fill="#10B981" fill-opacity="0.25" stroke="#10B981" />
+  <rect x="128" y="130" width="80" height="14" rx="7" fill="#22D3EE" fill-opacity="0.18" stroke="#22D3EE" stroke-opacity="0.6" />
+  <circle cx="232" cy="48" r="14" fill="#141B35" stroke="#22D3EE" stroke-width="1.5" />
+  <path d="M227 48L231 52L238 44" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnrollIQ — Smart • Secure • Modern | Student Enrollment Management</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Mandatory Libraries: jQuery, Official Login2Explore jpdb-commons.js, Chart.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="https://login2explore.com/jpdb/resources/js/0.0.4/jpdb-commons.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Safe Placeholder Configuration (Never commit real tokens) -->
+  <script src="config.example.js"></script>
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-logo nav-trigger" data-page="dashboard">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8B5CF6" />
+                  <stop offset="100%" stop-color="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#logoGrad)" fill-opacity="0.18" stroke="url(#logoGrad)" stroke-width="1.5" />
+              <path d="M20 10L8 16L20 22L32 16L20 10Z" fill="#22D3EE" fill-opacity="0.25" stroke="#22D3EE" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M13 18.8V25.2C13 27.1 16.1 29 20 29C23.9 29 27 27.1 27 25.2V18.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M30 17.2V24.5" stroke="#A855F7" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="30" cy="26" r="1.5" fill="#22D3EE" />
+            </svg>
+          </span>
+          <div class="brand-text-wrap">
+            <span class="brand-name"><span class="brand-enroll">Enroll</span><span class="brand-iq">IQ</span></span>
+            <span class="brand-tagline">Smart • Secure • Modern</span>
+          </div>
+        </a>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">WORKSPACE</span>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-item active" data-page="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="enrollment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+              <span>Student Enrollment</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="manage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Manage Students</span>
+              <span id="sidebar-student-badge" class="nav-badge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="analytics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+              <span>Analytics</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-item" data-page="about">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>About Project</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-status-card" id="sidebar-db-card">
+          <div class="db-status-row">
+            <span class="status-dot" id="sidebar-status-dot"></span>
+            <span class="db-status-title" id="sidebar-status-text">Token Required</span>
+          </div>
+          <p class="db-status-meta">SCHOOL-DB • STUDENT-TABLE</p>
+          <button type="button" class="btn btn-sm btn-outline-cyan open-settings-btn">
+            Configure Connection
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbar-title">Dashboard</h1>
+            <span id="topbar-subtitle" class="topbar-subtitle">Real-time student records synced with JsonPowerDB</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Search -->
+          <div class="topbar-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="global-search-input" placeholder="Search Roll No or Student Name..." autocomplete="off" aria-label="Global student search" />
+            <kbd class="search-shortcut">/</kbd>
+          </div>
+
+          <!-- Connection Settings Trigger -->
+          <button type="button" id="header-settings-btn" class="connection-pill open-settings-btn" title="JsonPowerDB Connection Settings">
+            <span class="status-dot" id="header-status-dot"></span>
+            <span id="header-status-label">Setup Token</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="popover-wrapper">
+            <button type="button" id="notification-btn" class="icon-btn" aria-label="Notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notification-dot" class="notif-dot hidden"></span>
+            </button>
+            <div id="notification-popover" class="popover-panel hidden" role="dialog" aria-label="Activity Notifications">
+              <div class="popover-header">
+                <h3>Activity Log</h3>
+                <button type="button" id="clear-notifications-btn" class="text-link">Clear</button>
+              </div>
+              <div id="notification-list" class="popover-body">
+                <p class="muted-empty">No recent database activity yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Avatar -->
+          <div class="popover-wrapper">
+            <button type="button" id="user-avatar-btn" class="avatar-btn" aria-label="Administrator profile" aria-expanded="false">
+              <span>AD</span>
+            </button>
+            <div id="user-popover" class="popover-panel hidden" role="dialog" aria-label="Workspace Profile">
+              <div class="popover-header">
+                <div>
+                  <h3>Academic Admin</h3>
+                  <p class="text-xs text-muted">JsonPowerDB Console</p>
+                </div>
+              </div>
+              <div class="popover-body">
+                <div class="profile-meta-line"><span>Database</span><strong>SCHOOL-DB</strong></div>
+                <div class="profile-meta-line"><span>Relation</span><strong>STUDENT-TABLE</strong></div>
+                <div class="profile-meta-line"><span>Primary Key</span><strong>Roll-No</strong></div>
+                <button type="button" class="btn btn-primary btn-full btn-sm open-settings-btn" style="margin-top:10px;">
+                  Connection Settings
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Token Warning Banner (Visible when token is not yet configured) -->
+      <div id="token-warning-banner" class="token-banner">
+        <div class="token-banner-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>JsonPowerDB Connection Token Required</strong>
+            <span>Configure your authorized Login2Explore connection token to connect live to <code>SCHOOL-DB</code> / <code>STUDENT-TABLE</code>.</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-cyan btn-sm open-settings-btn">Connect Now</button>
+      </div>
+
+      <!-- ==================== PAGES CONTAINER ==================== -->
+      <main class="page-container">
+
+        <!-- 1. DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page-section active" aria-labelledby="topbar-title">
+          <!-- Welcome Hero Banner -->
+          <div class="welcome-card glass-card">
+            <div class="welcome-copy">
+              <span class="pill-tag">Login2Xplore JsonPowerDB Workspace</span>
+              <h2>Welcome to EnrollIQ 👋</h2>
+              <p>Manage student records effortlessly with JsonPowerDB.</p>
+              <div class="welcome-actions">
+                <button type="button" id="hero-add-student-btn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Enroll New Student
+                </button>
+                <button type="button" class="btn btn-glass nav-trigger" data-page="manage">
+                  View Directory
+                </button>
+              </div>
+            </div>
+            <div class="welcome-illustration" aria-hidden="true">
+              <img src="assets/hero-education.svg" alt="" />
+            </div>
+          </div>
+
+          <!-- Dashboard KPI Cards -->
+          <div class="kpi-grid-3">
+            <article class="kpi-card glass-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Students</span>
+                <span class="kpi-icon violet">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="dash-total-students">—</div>
+              <p class="kpi-foot" id="dash-total-sub">Synced from STUDENT-TABLE</p>
+            </article>
+
+            <article class="kpi-card glass-card">
+              <div class="kpi-top">
+                <span class="kpi-label">New This Month</span>
+                <span class="kpi-icon cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="dash-new-month">—</div>
+              <p class="kpi-foot" id="dash-month-sub">Based on Enrollment-Date</p>
+            </article>
+
+            <article class="kpi-card glass-card quick-action-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Quick Action</span>
+                <span class="kpi-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+                </span>
+              </div>
+              <h3 class="quick-action-title">Add New Student</h3>
+              <p class="kpi-foot">Reset &amp; focus Roll-No to register a student immediately.</p>
+              <button type="button" id="quick-add-btn" class="btn btn-cyan btn-sm" style="margin-top:12px;">
+                Start Enrollment →
+              </button>
+            </article>
+          </div>
+
+          <!-- Dashboard Split Grid: Enrollment Form + Recent Student Records -->
+          <div class="dashboard-split">
+            <div id="enrollment-form-mount-dashboard"></div>
+
+            <!-- Recent Student Records Card -->
+            <div class="glass-card recent-records-card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Student Records</h3>
+                  <p class="card-subtitle">Latest enrollments fetched from JsonPowerDB</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-glass refresh-all-btn" title="Refresh records from JsonPowerDB">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  Refresh
+                </button>
+              </div>
+              <div id="recent-students-container" class="recent-list">
+                <!-- Populated dynamically from JPDB -->
+              </div>
+              <div class="card-footer-link">
+                <button type="button" class="text-link nav-trigger" data-page="manage">
+                  Open full directory in Manage Students →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT ENROLLMENT PAGE -->
+        <section id="page-enrollment" class="page-section" aria-label="Student Enrollment">
+          <div class="enrollment-page-grid">
+            <div id="enrollment-form-mount-page"></div>
+
+            <aside class="glass-card enrollment-guide-card">
+              <div class="card-header">
+                <div>
+                  <h3>JsonPowerDB Operations Guide</h3>
+                  <p class="card-subtitle">Primary Key Lookup &amp; CRUD Workflow</p>
+                </div>
+              </div>
+              <ul class="guide-steps">
+                <li>
+                  <span class="step-badge">1</span>
+                  <div>
+                    <strong>Enter Roll-No &amp; Lookup</strong>
+                    <p>Triggers <code>GET_BY_KEY</code> on <code>STUDENT-TABLE</code>. If Roll-No exists, the form auto-populates for editing or removal.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-badge">2</span>
+                  <div>
+                    <strong>SAVE (PUT)</strong>
+                    <p>Validates all 6 required fields and ensures no duplicate <code>Roll-No</code> before inserting via <code>/api/iml</code>.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-badge">3</span>
+                  <div>
+                    <strong>CHANGE (UPDATE)</strong>
+                    <p>Updates the matched record using its internal JsonPowerDB <code>rec_no</code>.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-badge">4</span>
+                  <div>
+                    <strong>DELETE (REMOVE)</strong>
+                    <p>Prompts confirmation and deletes the record permanently via <code>REMOVE</code>.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="jpdb-command-preview">
+                <span class="preview-label">Last Executed JPDB Command</span>
+                <pre id="last-jpdb-command">{ "status": "Waiting for database operation..." }</pre>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. MANAGE STUDENTS PAGE -->
+        <section id="page-manage" class="page-section" aria-label="Manage Students">
+          <div class="glass-card manage-toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="manage-search-input" placeholder="Filter by Roll No or Full Name..." autocomplete="off" />
+                <button type="button" id="clear-manage-search" class="clear-input-btn hidden" aria-label="Clear search">&times;</button>
+              </div>
+              <select id="manage-class-filter" class="select-input" aria-label="Filter by class">
+                <option value="">All Classes</option>
+              </select>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="view-switcher" role="group" aria-label="View mode">
+                <button type="button" id="view-table-btn" class="view-btn active" data-view="table">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+                  Table View
+                </button>
+                <button type="button" id="view-cards-btn" class="view-btn" data-view="cards">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  Card View
+                </button>
+              </div>
+              <button type="button" id="manage-refresh-btn" class="btn btn-glass refresh-all-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Manage Students Content State Container -->
+          <div id="manage-state-container" class="glass-card manage-content-card">
+            <!-- Loading State -->
+            <div id="manage-loading" class="state-box hidden">
+              <div class="spinner"></div>
+              <h4>Loading Student Records...</h4>
+              <p>Fetching records from JsonPowerDB via <code>GET_ALL</code>.</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="manage-error" class="state-box error hidden">
+              <div class="state-icon">!</div>
+              <h4>Unable to Load Student Records</h4>
+              <p id="manage-error-msg">Check your JsonPowerDB connection token or network connectivity.</p>
+              <div class="state-actions">
+                <button type="button" class="btn btn-primary refresh-all-btn">Retry</button>
+                <button type="button" class="btn btn-glass open-settings-btn">Connection Settings</button>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="manage-empty" class="state-box hidden">
+              <div class="state-icon empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <h4 id="manage-empty-title">No Student Records Found</h4>
+              <p id="manage-empty-msg">Your STUDENT-TABLE relation has no matching records yet.</p>
+              <button type="button" id="empty-enroll-btn" class="btn btn-primary">Enroll First Student</button>
+            </div>
+
+            <!-- Table View -->
+            <div id="manage-table-view" class="table-responsive hidden">
+              <table class="students-table">
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Full Name</th>
+                    <th>Class</th>
+                    <th>Birth Date</th>
+                    <th>Address</th>
+                    <th>Enrollment Date</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-table-body"></tbody>
+              </table>
+            </div>
+
+            <!-- Card View -->
+            <div id="manage-cards-view" class="student-cards-grid hidden"></div>
+
+            <!-- Pagination Bar -->
+            <div id="manage-pagination" class="pagination-bar hidden">
+              <span id="pagination-info" class="pagination-info">Showing 0–0 of 0</span>
+              <div class="pagination-controls">
+                <select id="page-size-select" class="select-input sm" aria-label="Records per page">
+                  <option value="6">6 / page</option>
+                  <option value="12" selected>12 / page</option>
+                  <option value="24">24 / page</option>
+                </select>
+                <button type="button" id="prev-page-btn" class="btn btn-sm btn-glass">Previous</button>
+                <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
+                <button type="button" id="next-page-btn" class="btn btn-sm btn-glass">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. STUDENT PROFILE PAGE -->
+        <section id="page-profile" class="page-section" aria-label="Student Profile">
+          <div class="profile-topbar">
+            <button type="button" id="back-to-students-btn" class="btn btn-glass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              BACK TO STUDENTS
+            </button>
+          </div>
+
+          <div id="student-profile-card" class="glass-card profile-detail-card">
+            <div id="profile-loading" class="state-box hidden">
+              <div class="spinner"></div>
+              <h4>Fetching Latest Student Record...</h4>
+              <p>Querying JsonPowerDB using <code>GET_BY_KEY</code>.</p>
+            </div>
+
+            <div id="profile-content">
+              <div class="profile-hero">
+                <div class="profile-avatar-lg" id="profile-avatar">ST</div>
+                <div class="profile-identity">
+                  <span class="pill-tag" id="profile-class-badge">Class —</span>
+                  <h2 id="profile-full-name">—</h2>
+                  <p class="profile-roll-line">Roll No: <strong id="profile-roll-no">—</strong> <span class="rec-badge" id="profile-rec-no"></span></p>
+                </div>
+                <div class="profile-actions">
+                  <button type="button" id="profile-edit-btn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    EDIT PROFILE
+                  </button>
+                  <button type="button" id="profile-delete-btn" class="btn btn-danger">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    DELETE STUDENT
+                  </button>
+                </div>
+              </div>
+
+              <div class="profile-details-grid">
+                <div class="detail-tile">
+                  <span class="detail-label">Roll Number (Primary Key)</span>
+                  <strong id="detail-roll-no">—</strong>
+                </div>
+                <div class="detail-tile">
+                  <span class="detail-label">Full Name</span>
+                  <strong id="detail-full-name">—</strong>
+                </div>
+                <div class="detail-tile">
+                  <span class="detail-label">Class / Grade</span>
+                  <strong id="detail-class">—</strong>
+                </div>
+                <div class="detail-tile">
+                  <span class="detail-label">Birth Date</span>
+                  <strong id="detail-birth-date">—</strong>
+                </div>
+                <div class="detail-tile">
+                  <span class="detail-label">Enrollment Date</span>
+                  <strong id="detail-enroll-date">—</strong>
+                </div>
+                <div class="detail-tile full-span">
+                  <span class="detail-label">Residential Address</span>
+                  <strong id="detail-address">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ANALYTICS DASHBOARD PAGE -->
+        <section id="page-analytics" class="page-section" aria-label="Analytics Dashboard">
+          <div class="section-toolbar">
+            <div>
+              <h2>Enrollment Analytics</h2>
+              <p class="text-muted">Live metrics and distributions computed directly from JsonPowerDB records.</p>
+            </div>
+            <button type="button" id="analytics-refresh-btn" class="btn btn-glass refresh-all-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh Analytics
+            </button>
+          </div>
+
+          <div id="analytics-loading" class="glass-card state-box hidden">
+            <div class="spinner"></div>
+            <h4>Calculating Analytics...</h4>
+            <p>Aggregating live student records from JsonPowerDB.</p>
+          </div>
+
+          <div id="analytics-empty" class="glass-card state-box hidden">
+            <div class="state-icon empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+            </div>
+            <h4>No Data Available for Analytics</h4>
+            <p>Add students in Student Enrollment or configure your connection token to generate real-time charts.</p>
+            <button type="button" class="btn btn-primary nav-trigger" data-page="enrollment">Enroll Students</button>
+          </div>
+
+          <div id="analytics-content">
+            <div class="kpi-grid-4">
+              <article class="kpi-card glass-card">
+                <span class="kpi-label">Total Students</span>
+                <div class="kpi-value" id="ana-total-students">0</div>
+                <p class="kpi-foot">Active records in relation</p>
+              </article>
+              <article class="kpi-card glass-card">
+                <span class="kpi-label">New This Month</span>
+                <div class="kpi-value" id="ana-new-month">0</div>
+                <p class="kpi-foot">Current calendar month</p>
+              </article>
+              <article class="kpi-card glass-card">
+                <span class="kpi-label">Classes Represented</span>
+                <div class="kpi-value" id="ana-classes-count">0</div>
+                <p class="kpi-foot">Distinct class cohorts</p>
+              </article>
+              <article class="kpi-card glass-card">
+                <span class="kpi-label">Latest Enrollment</span>
+                <div class="kpi-value sm-val" id="ana-latest-date">—</div>
+                <p class="kpi-foot" id="ana-latest-student">No records yet</p>
+              </article>
+            </div>
+
+            <div class="charts-grid">
+              <article class="glass-card chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3>Student Enrollment Growth</h3>
+                    <p class="card-subtitle">Monthly enrollment activity over the last 6 months</p>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="enrollment-growth-chart"></canvas>
+                </div>
+              </article>
+
+              <article class="glass-card chart-card">
+                <div class="card-header">
+                  <div>
+                    <h3>Class-wise Distribution</h3>
+                    <p class="card-subtitle">Student counts and percentage share by class</p>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="class-distribution-chart"></canvas>
+                </div>
+              </article>
+            </div>
+
+            <div class="insights-grid">
+              <article class="glass-card insights-card">
+                <h3>Cohort Insights</h3>
+                <div class="insight-list">
+                  <div class="insight-row">
+                    <span>Most Populated Class</span>
+                    <strong id="insight-most-class">—</strong>
+                  </div>
+                  <div class="insight-row">
+                    <span>Least Populated Class</span>
+                    <strong id="insight-least-class">—</strong>
+                  </div>
+                  <div class="insight-row">
+                    <span>Total Student Count</span>
+                    <strong id="insight-total-count">0</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="glass-card insights-card">
+                <h3>Recent Enrollment Activity</h3>
+                <div id="insight-recent-activity" class="recent-activity-mini">
+                  <p class="muted-empty">No recent activity available.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. ABOUT PROJECT PAGE -->
+        <section id="page-about" class="page-section" aria-label="About Project">
+          <div class="glass-card about-hero">
+            <span class="pill-tag">Academic Project • Login2Xplore JsonPowerDB</span>
+            <h2>About EnrollIQ</h2>
+            <p>
+              <strong>EnrollIQ</strong> is a modern, serverless student enrollment management dashboard crafted for the
+              <strong>Login2Xplore JsonPowerDB</strong> curriculum. It demonstrates how high-performance RESTful
+              JSON document operations can power a responsive, real-time administrative interface without a custom backend server.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="glass-card about-card">
+              <h3>Project Objectives</h3>
+              <ul class="bullet-list">
+                <li>Deliver fast, reliable CRUD workflows using JsonPowerDB REST APIs and <code>jpdb-commons.js</code>.</li>
+                <li>Enforce primary-key uniqueness and client-side schema validation before writing records.</li>
+                <li>Provide dual directory views (Table &amp; Card), dedicated student profiles, and live analytics computed strictly from database records.</li>
+                <li>Maintain clean separation between UI code and sensitive connection credentials.</li>
+              </ul>
+            </article>
+
+            <article class="glass-card about-card">
+              <h3>Technologies Used</h3>
+              <div class="tech-pills">
+                <span class="tech-pill">HTML5</span>
+                <span class="tech-pill">CSS3 Glassmorphism</span>
+                <span class="tech-pill">Vanilla JavaScript (ES6+)</span>
+                <span class="tech-pill">jQuery 3.7</span>
+                <span class="tech-pill">AJAX (POST REST)</span>
+                <span class="tech-pill">Login2Explore jpdb-commons.js</span>
+                <span class="tech-pill">JsonPowerDB</span>
+                <span class="tech-pill">Chart.js</span>
+              </div>
+            </article>
+
+            <article class="glass-card about-card">
+              <h3>Database Structure</h3>
+              <div class="schema-box">
+                <div class="schema-row"><span>Base URL</span><code>https://api.login2explore.com:5577</code></div>
+                <div class="schema-row"><span>Database</span><code>SCHOOL-DB</code></div>
+                <div class="schema-row"><span>Relation</span><code>STUDENT-TABLE</code></div>
+                <div class="schema-row"><span>Primary Key</span><code>Roll-No</code></div>
+                <div class="schema-row"><span>Fields</span><code>Roll-No, Full-Name, Class, Birth-Date, Address, Enrollment-Date</code></div>
+              </div>
+            </article>
+
+            <article class="glass-card about-card">
+              <h3>JsonPowerDB CRUD Operations</h3>
+              <ul class="bullet-list">
+                <li><strong>PUT</strong> (<code>/api/iml</code>): <code>createPUTRequest</code> inserts new student documents.</li>
+                <li><strong>GET_BY_KEY</strong> (<code>/api/irl</code>): <code>createGET_BY_KEYRequest</code> retrieves a student by <code>Roll-No</code>.</li>
+                <li><strong>UPDATE</strong> (<code>/api/iml</code>): <code>createUPDATERecordRequest</code> modifies records by <code>rec_no</code>.</li>
+                <li><strong>REMOVE</strong> (<code>/api/iml</code>): <code>createREMOVERecordRequest</code> deletes records by <code>rec_no</code>.</li>
+                <li><strong>GET_ALL</strong> (<code>/api/irl</code>): <code>createGETALLRecordRequest</code> retrieves paginated records for directories and analytics.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="glass-card architecture-card">
+            <h3>Project Architecture</h3>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <span class="arch-step">Presentation Layer</span>
+                <strong>HTML5 + Dark SaaS CSS3</strong>
+                <p>Responsive Sidebar, Dashboard, Directory, Profile, &amp; Chart.js Views</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-node">
+                <span class="arch-step">Application Logic</span>
+                <strong>Modular Vanilla JS &amp; jQuery</strong>
+                <p>Validation, State Sync, Search, Pagination, &amp; Real-Time Metrics</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-node">
+                <span class="arch-step">Integration Layer</span>
+                <strong>jpdb-commons.js + AJAX</strong>
+                <p>Constructs official IML/IRL JSON payloads via POST</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <div class="arch-node highlight">
+                <span class="arch-step">Persistence Engine</span>
+                <strong>JsonPowerDB Cloud</strong>
+                <p>SCHOOL-DB / STUDENT-TABLE indexed by Roll-No</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SHARED STUDENT ENROLLMENT FORM COMPONENT ==================== -->
+  <!-- Mounted dynamically into Dashboard or Student Enrollment page to keep one authoritative form -->
+  <div id="enrollment-form-pool" class="hidden" aria-hidden="true">
+    <div id="enrollment-card" class="glass-card enrollment-form-card">
+      <div class="card-header">
+        <div>
+          <h3>Student Enrollment Form</h3>
+          <p class="card-subtitle">Enter Roll-No to check existing record or register a new student</p>
+        </div>
+        <span id="form-mode-badge" class="mode-badge mode-new">New Entry</span>
+      </div>
+
+      <form id="student-enrollment-form" novalidate>
+        <div class="form-grid-2">
+          <!-- 1. Roll-No -->
+          <div class="form-group">
+            <label for="rollNo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              Roll-No <span class="req">*</span>
+            </label>
+            <div class="input-with-action">
+              <input type="text" id="rollNo" name="Roll-No" placeholder="e.g. 101 or STU-2026-01" autocomplete="off" required />
+              <button type="button" id="lookup-roll-btn" class="input-action-btn" title="Lookup Roll-No in JsonPowerDB">
+                Lookup
+              </button>
+            </div>
+            <span class="field-error" id="err-rollNo"></span>
+          </div>
+
+          <!-- 2. Full-Name -->
+          <div class="form-group">
+            <label for="fullName">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Full-Name <span class="req">*</span>
+            </label>
+            <input type="text" id="fullName" name="Full-Name" placeholder="e.g. Aarav Sharma" autocomplete="off" required />
+            <span class="field-error" id="err-fullName"></span>
+          </div>
+
+          <!-- 3. Class -->
+          <div class="form-group">
+            <label for="studentClass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Class <span class="req">*</span>
+            </label>
+            <input type="text" id="studentClass" name="Class" placeholder="e.g. 10-A or CS-101" autocomplete="off" required />
+            <span class="field-error" id="err-studentClass"></span>
+          </div>
+
+          <!-- 4. Birth-Date -->
+          <div class="form-group">
+            <label for="birthDate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Birth-Date <span class="req">*</span>
+            </label>
+            <input type="date" id="birthDate" name="Birth-Date" required />
+            <span class="field-error" id="err-birthDate"></span>
+          </div>
+
+          <!-- 5. Address -->
+          <div class="form-group full-col">
+            <label for="address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Address <span class="req">*</span>
+            </label>
+            <input type="text" id="address" name="Address" placeholder="Street, City, State, Postal Code" autocomplete="off" required />
+            <span class="field-error" id="err-address"></span>
+          </div>
+
+          <!-- 6. Enrollment-Date -->
+          <div class="form-group full-col">
+            <label for="enrollmentDate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Enrollment-Date <span class="req">*</span>
+            </label>
+            <input type="date" id="enrollmentDate" name="Enrollment-Date" required />
+            <span class="field-error" id="err-enrollmentDate"></span>
+          </div>
+        </div>
+
+        <div id="form-feedback-banner" class="form-feedback hidden" role="status"></div>
+
+        <div class="form-actions-bar">
+          <button type="button" id="btn-save" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            SAVE
+          </button>
+          <button type="button" id="btn-change" class="btn btn-cyan" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            CHANGE
+          </button>
+          <button type="button" id="btn-delete" class="btn btn-danger" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            DELETE
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-glass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            RESET
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONNECTION SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="settings-modal-title">JsonPowerDB Connection Settings</h3>
+          <p class="card-subtitle">Configure your Login2Explore connection token for this browser session.</p>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-modal="settings-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="connection-settings-form">
+        <div class="form-group">
+          <label for="cfg-base-url">API Base URL</label>
+          <input type="url" id="cfg-base-url" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="cfg-db-name">Database Name</label>
+            <input type="text" id="cfg-db-name" required />
+          </div>
+          <div class="form-group">
+            <label for="cfg-rel-name">Relation Name</label>
+            <input type="text" id="cfg-rel-name" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cfg-token">Connection Token <span class="req">*</span></label>
+          <input type="password" id="cfg-token" placeholder="Paste your Login2Explore connection-token" autocomplete="off" required />
+          <span class="field-hint">
+            Note: Any token entered in browser-side JavaScript is visible to the user in browser DevTools. Stored in <code>sessionStorage</code> only for your active tab.
+          </span>
+        </div>
+
+        <div id="settings-test-result" class="form-feedback hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-clear-token" class="btn btn-glass">Clear Token</button>
+          <button type="submit" id="btn-save-settings" class="btn btn-primary">Save &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card glass-card modal-sm">
+      <div class="modal-header">
+        <h3 id="delete-modal-title">Confirm Student Removal</h3>
+        <button type="button" class="icon-btn modal-close-btn" data-modal="delete-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="delete-modal-message" class="modal-body-text">
+        Are you sure you want to permanently remove this student record from JsonPowerDB?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-glass modal-close-btn" data-modal="delete-modal">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Yes, Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

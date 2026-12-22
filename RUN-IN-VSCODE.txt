@@ -1,0 +1,12 @@
+ENROLLIQ — RUN LOCALLY
+
+1. Extract this folder from the ZIP.
+2. Open the EnrollIQ folder in Visual Studio Code (File > Open Folder).
+3. Install the Live Server extension if needed.
+4. Right-click index.html and choose Open with Live Server, or click Go Live.
+5. The app opens in your browser.
+6. Use the app's Connection Settings to enter your own JsonPowerDB token.
+
+No npm install or Node.js is required. This is a static HTML/CSS/JavaScript project.
+Do not put a real token in config.example.js or commit it to GitHub.
+Live JsonPowerDB operations require your authorized token and network access.
